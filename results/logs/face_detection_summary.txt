@@ -1,0 +1,27 @@
+=== Phase 3: Face Detection & Alignment Quality Audit Summary ===
+Generated At: 2026-11-27T09:40:12
+Detector: OpenCV FaceDetectorYN (YuNet 2023mar ONNX, threshold=0.6, orientation-aware)
+Alignment: 5-point similarity transform (224x224, BORDER_CONSTANT, quality-validated) with bbox fallback
+Total Images Processed: 44
+Detection Successes: 42 (95.45%)
+Detection Failures: 2
+Alignment Execution Successes: 42
+Alignment Quality-Validated (5-pt): 35
+Fallback Alignments (padded bbox): 7
+Alignment Failures: 2
+Orientation Corrections Applied (working copy only):
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.51.49 AM.jpeg: rotate_90_ccw (conf=0.9007)
+Fallback Alignments (5-pt validation rejected, used padded bbox):
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.53.57 AM.jpeg: Excessive out-of-bounds area (52.0%).
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.53.58 AM.jpeg: Excessive out-of-bounds area (59.5%).
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg: Excessive out-of-bounds area (49.7%).
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.54.00 AM.jpeg: Excessive out-of-bounds area (58.4%).
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.54.01 AM.jpeg: Excessive out-of-bounds area (59.3%).
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.54.03 AM.jpeg: Excessive out-of-bounds area (43.7%).
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.54.04 AM.jpeg: Excessive out-of-bounds area (51.4%).
+Failed / No-Face Images:
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.44.00 AM.jpeg: No face detected above threshold.
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.52.11 AM.jpeg: No face detected above threshold.
+Lower-Threshold Experiments on Failed Images (threshold=0.45):
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.44.00 AM.jpeg: detected=True, conf=0.511, orientation=none
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.52.11 AM.jpeg: detected=True, conf=0.5615, orientation=none

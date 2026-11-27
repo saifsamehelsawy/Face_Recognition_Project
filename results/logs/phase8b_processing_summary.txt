@@ -1,0 +1,10 @@
+=== Phase 8B: Incremental Face Processing Summary ===
+Generated At: 2026-11-27T13:54:28
+New Images Processed: 32
+Detection Successes: 31
+Strict 5-Point Alignment Successes: 31
+Fallback Alignments: 0
+No-Face or Rejected: 1
+Valid New Embeddings Extracted: 31
+Final Valid Embeddings Per Identity (v2 Index): {'person_002': 10, 'person_003': 10, 'target_001': 63}
+Total Valid Embeddings (v2 Index): 83 / 86 records

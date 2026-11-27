@@ -1,0 +1,37 @@
+=== Phase 6: Robustness & Appearance Variation Summary ===
+Generated At: 2026-11-27T10:14:06
+Valid Embeddings: 42 (Skipped: 2)
+
+--- Experiment A: Appearance Variation ---
+Lowest Mean-Similarity Images (top 5):
+  - 0.1297 | WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg (fallback_bbox_crop)
+  - 0.1744 | WhatsApp Image 2026-11-27 at 8.54.01 AM.jpeg (fallback_bbox_crop)
+  - 0.2061 | WhatsApp Image 2026-11-27 at 8.53.58 AM.jpeg (fallback_bbox_crop)
+  - 0.2073 | WhatsApp Image 2026-11-27 at 8.53.57 AM.jpeg (fallback_bbox_crop)
+  - 0.2225 | WhatsApp Image 2026-11-27 at 8.54.00 AM.jpeg (fallback_bbox_crop)
+
+--- Experiment B: Childhood Image Case Study ---
+1) Quantitative Case: WhatsApp Image 2026-11-27 at 8.43.23 AM.jpeg (aligned_5pt, n=41 comparisons)
+   All comparisons: {'pair_count': 41, 'min': 0.008, 'max': 0.4085, 'mean': 0.2959, 'median': 0.3306, 'std': 0.1123, 'percentiles': {'p5': 0.035, 'p10': 0.0691, 'p25': 0.282, 'p50': 0.3306, 'p75': 0.3719, 'p90': 0.3914, 'p95': 0.4038}}
+   vs aligned_5pt: {'pair_count': 34, 'min': 0.2577, 'max': 0.4085, 'mean': 0.3425, 'median': 0.3574, 'std': 0.0444, 'percentiles': {'p5': 0.2738, 'p10': 0.2825, 'p25': 0.3023, 'p50': 0.3574, 'p75': 0.3766, 'p90': 0.3959, 'p95': 0.4046}}
+   vs fallback_bbox_crop: {'pair_count': 7, 'min': 0.008, 'max': 0.1628, 'mean': 0.0693, 'median': 0.065, 'std': 0.0494, 'percentiles': {'p5': 0.0151, 'p10': 0.0222, 'p25': 0.0334, 'p50': 0.065, 'p75': 0.0914, 'p90': 0.1333, 'p95': 0.148}}
+   Most Similar (top 3):
+     * 0.4085 | WhatsApp Image 2026-11-27 at 8.48.17 AM.jpeg (aligned_5pt)
+     * 0.4061 | WhatsApp Image 2026-11-27 at 8.51.49 AM.jpeg (aligned_5pt)
+     * 0.4038 | WhatsApp Image 2026-11-27 at 8.42.31 AM.jpeg (aligned_5pt)
+   Least Similar (bottom 3):
+     * 0.0080 | WhatsApp Image 2026-11-27 at 8.53.57 AM.jpeg (fallback_bbox_crop)
+     * 0.0317 | WhatsApp Image 2026-11-27 at 8.54.01 AM.jpeg (fallback_bbox_crop)
+     * 0.0350 | WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg (fallback_bbox_crop)
+2) Excluded Quantitative Case: WhatsApp Image 2026-11-27 at 8.44.00 AM.jpeg
+   Status: excluded | Reason: no_face (Phase 3 detection threshold=0.6; no valid embedding exists)
+   Qualitative Note: Childhood 3/4-profile photograph wearing sunglasses. Excluded from numerical similarity analysis without fabricating an embedding or assigning a zero score. In Phase 3's diagnostic threshold=0.45 test, YuNet localized a face at conf=0.5110.
+
+--- Experiment C: Alignment-Type Impact ---
+  aligned_5pt vs aligned_5pt: {'pair_count': 595, 'min': 0.2577, 'max': 0.9628, 'mean': 0.6429, 'median': 0.6731, 'std': 0.1209, 'percentiles': {'p5': 0.3861, 'p10': 0.4743, 'p25': 0.5822, 'p50': 0.6731, 'p75': 0.7264, 'p90': 0.7593, 'p95': 0.8016}}
+  aligned_5pt vs fallback: {'pair_count': 245, 'min': 0.008, 'max': 0.437, 'mean': 0.1942, 'median': 0.1821, 'std': 0.0904, 'percentiles': {'p5': 0.0587, 'p10': 0.0782, 'p25': 0.1373, 'p50': 0.1821, 'p75': 0.2478, 'p90': 0.3284, 'p95': 0.3583}}
+  fallback vs fallback: {'pair_count': 21, 'min': 0.2084, 'max': 0.6065, 'mean': 0.4101, 'median': 0.3928, 'std': 0.0966, 'percentiles': {'p5': 0.2759, 'p10': 0.3102, 'p25': 0.3421, 'p50': 0.3928, 'p75': 0.4656, 'p90': 0.5178, 'p95': 0.5826}}
+  Note: Alignment type is confounded with close-up framing, pose, lighting, and age; causality cannot be concluded from this single-identity observational dataset.
+
+--- Experiment D: Manual Review Template ---
+  Saved to: data/processed/metadata/manual_review_template.csv

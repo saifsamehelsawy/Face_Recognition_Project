@@ -1,0 +1,13 @@
+=== Phase 8C: Updated Multi-Identity Verification Summary (v2 Index) ===
+Generated At: 2026-11-27T13:59:16
+Threshold Convention: similarity >= threshold => ACCEPT; similarity < threshold => REJECT
+
+1) All Valid Cohort (n=83, {'person_002': 10, 'person_003': 10, 'target_001': 63}):
+   Unique Pairs=3403 | Genuine=2043 {'person_002': 45, 'person_003': 45, 'target_001': 1953} | Impostor=1360 {'person_002 vs person_003': 100, 'person_002 vs target_001': 630, 'person_003 vs target_001': 630}
+   Genuine Mean=0.578 (std=0.2126) | Impostor Mean=0.1115 (std=0.121)
+   Overlap=[0.008, 0.3518] | EER=0.145864 @ 0.262008 | ROC-AUC=0.94157
+
+2) Strict aligned_5pt Cohort (n=76, {'person_002': 10, 'person_003': 10, 'target_001': 56}):
+   Unique Pairs=2850 | Genuine=1630 {'person_002': 45, 'person_003': 45, 'target_001': 1540} | Impostor=1220 {'person_002 vs person_003': 100, 'person_002 vs target_001': 560, 'person_003 vs target_001': 560}
+   Genuine Mean=0.6706 (std=0.1077) | Impostor Mean=0.1187 (std=0.1235)
+   Overlap=[0.2493, 0.3518] | EER=0.01227 @ 0.323974 | ROC-AUC=0.999135

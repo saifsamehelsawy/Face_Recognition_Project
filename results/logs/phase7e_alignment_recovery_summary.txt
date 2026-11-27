@@ -1,0 +1,15 @@
+=== Phase 7E: Controlled Alignment Recovery & Cohort Re-evaluation ===
+Generated At: 2026-11-27T11:05:52
+Candidates Tested: 2 | Accepted: 0 | Rejected: 2
+
+Recovery Attempts:
+  - WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg: accepted=False | oob=0.4969 | reproj=4.12px | Rejected by strict validation (Excessive out-of-bounds area (49.7%).); kept original Phase 3 fallback_bbox_crop unchanged without weakening thresholds.
+  - WhatsApp Image 2026-11-27 at 8.54.03 AM.jpeg: accepted=False | oob=0.4373 | reproj=3.24px | Rejected by strict validation (Excessive out-of-bounds area (43.7%).); kept original Phase 3 fallback_bbox_crop unchanged without weakening thresholds.
+
+Cohort Comparison (Note: Different populations, not directly interchangeable):
+  - Cohort A (Baseline, n=52, gen=881, imp=445): EER=0.209989 @ 0.247968, AUC=0.912028
+  - Cohort B (Strict 5pt, n=45, gen=615, imp=375): EER=0.018667 @ 0.318715, AUC=0.998521
+
+Cohort C (Candidate Baseline Scores):
+  - WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg: genuine_mean=0.1297, impostor_mean=0.0341, status=not_available_rejected_by_strict_validation
+  - WhatsApp Image 2026-11-27 at 8.54.03 AM.jpeg: genuine_mean=0.3369, impostor_mean=0.0858, status=not_available_rejected_by_strict_validation

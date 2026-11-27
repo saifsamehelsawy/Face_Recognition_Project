@@ -1,0 +1,14 @@
+=== Phase 4: Pretrained ArcFace Feature Extraction Summary ===
+Generated At: 2026-11-27T09:53:28
+Model: arcface_w600k_r50 (insightface-2.1)
+Runtime Provider: CPUExecutionProvider
+Embedding Dimension: 512
+Total Dataset Records: 44
+Embeddings Successfully Extracted: 42
+Failed Extractions: 0
+Skipped Images (no_face / invalid): 2
+Extraction Duration: 3.579 s
+Alignment-Type Breakdown:
+  - aligned_5pt: 35
+  - fallback_bbox_crop: 7
+  - skipped_invalid: 2

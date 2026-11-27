@@ -1,0 +1,15 @@
+=== Phase 7A: Evaluation Dataset Validation Summary ===
+Generated At: 2026-11-27T10:21:53
+Identities Available: 1 ['target_001']
+Identity Image Counts: {'target_001': 44}
+Empty Identity Folders: ['data/raw/other_identities']
+Total Images: 44 (Readable: 44, Unreadable: 0)
+Valid Embeddings Mapped: 42
+Images Without Face Detection: 2
+Images Without Embeddings: 2
+Exact Duplicate Groups: 0
+Potential Near-Duplicate Pairs (dHash <= 4): 1
+Ready for Phase 7B (Threshold Calibration): False
+Blocking Gaps:
+  - Only 1 identity available (target_001). Impostor/negative identities in data/raw/other_identities/ are required for FAR, FRR, EER, and threshold calibration.
+  - Empty identity folder(s) detected: ['data/raw/other_identities']

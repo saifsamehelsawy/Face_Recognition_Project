@@ -1,0 +1,16 @@
+=== Phase 8F: Dataset Readiness & Independent Evaluation Planning ===
+Generated At: 2026-11-27T14:11:57
+Identities: 3 | Indexed Records: 86 | Valid Embeddings: 83
+Valid Embeddings per Identity: {'person_002': 10, 'person_003': 10, 'target_001': 63}
+Alignment Distribution: {'aligned_5pt': 76, 'fallback_bbox_crop': 7, 'no_face': 3}
+
+Session & Diversity Audit:
+  Unavailable: reliable capture-session IDs and lighting/pose/distance metadata are not recorded in dataset.csv or manual_review_template.csv; session independence cannot be verified.
+
+Readiness Matrix:
+  - Exploratory face verification: Sufficient for exploratory analysis | 3 identities ({'person_002': 10, 'person_003': 10, 'target_001': 63}), 83 valid 512-D embeddings, and 3,403 non-self pairs (2,043 genuine / 1,360 impostor) support exploratory analysis.
+  - Threshold calibration: Insufficient | Only 2 impostor identities (10 images each) are available; insufficient identity diversity for a dedicated calibration split separate from held-out evaluation.
+  - Independent-session evaluation: Insufficient | Capture-session IDs are unavailable; Phase 8E image-level splits may share images from the same capture session or burst.
+  - Unseen-identity evaluation: Insufficient | Only 3 identities total; splitting identities into separate calibration vs. unseen-test impostor sets leaves too few identities to measure generalization.
+  - Appearance and age-variation research: Partially sufficient | target_001 (63 valid embeddings) exhibits real pose/lighting/fallback variation, with Strict aligned_5pt GAR=1.0, but only 2 confirmed childhood images exist (1 valid embedding, 1 excluded no_face) and age/pose/lighting labels are mostly unpopulated.
+  - Production-oriented evaluation: Insufficient | Requires multi-session data, many diverse unseen identities, independent calibration vs. test splits, and standardized capture-condition metadata.

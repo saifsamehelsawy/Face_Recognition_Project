@@ -1,0 +1,77 @@
+# Age-Robust Face Recognition System - Project Configuration
+# All paths are relative to the project root directory.
+
+project:
+  name: "Age-Robust Face Recognition System"
+  version: "0.1.0"
+  local_only: true
+  random_seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  target_identity_dir: "data/raw/target_identity"
+  other_identities_dir: "data/raw/other_identities"
+  processed_data_dir: "data/processed"
+  aligned_faces_dir: "data/processed/aligned_faces"
+  embeddings_dir: "data/processed/embeddings"
+  metadata_csv: "data/metadata/dataset.csv"
+  models_pretrained_dir: "models/pretrained"
+  models_custom_dir: "models/custom"
+  results_figures_dir: "results/figures"
+  results_metrics_dir: "results/metrics"
+  results_logs_dir: "results/logs"
+
+data:
+  image_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+    - ".webp"
+  age_groups:
+    - "childhood"
+    - "teenage"
+    - "adult"
+    - "unknown"
+  preserve_raw_images: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  log_file: "results/logs/project.log"
+  console_output: true
+
+detection:
+  backend: "yunet"  # OpenCV FaceDetectorYN (YuNet 2023mar ONNX)
+  model_path: "models/pretrained/face_detection_yunet_2023mar.onnx"
+  min_face_size: 20
+  confidence_threshold: 0.6
+  nms_threshold: 0.3
+  top_k: 5000
+  align_output_size: [224, 224]
+
+recognition:
+  backbone: "arcface_w600k_r50"
+  model_pack: "buffalo_l"
+  model_path: "models/pretrained/w600k_r50.onnx"
+  runtime: "onnxruntime"
+  provider: "CPUExecutionProvider"
+  input_size: [112, 112]
+  input_mean: 127.5
+  input_std: 127.5
+  embedding_dim: 512
+  l2_normalize: true
+  # Phase 5 placeholders (not yet implemented)
+  similarity_metric: "cosine"
+  decision_threshold: null
+  reject_unknown: true
+
+evaluation:
+  # Placeholder configuration for Phase 6-7 (not yet implemented)
+  metrics:
+    - "accuracy"
+    - "far"
+    - "frr"
+    - "eer"
+    - "roc_auc"
+  evaluate_by_age_group: true

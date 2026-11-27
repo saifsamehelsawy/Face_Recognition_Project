@@ -1,0 +1,33 @@
+=== Phase 5: Intra-Identity Cosine Similarity Analysis ===
+Generated At: 2026-11-27T09:59:29
+Model: arcface_w600k_r50 (insightface-2.1)
+Matrix Shape: 42 x 42
+Unique Non-Self Pairs: 861
+
+Overall Non-Self Pairwise Statistics:
+  min=0.008, max=0.9628, mean=0.5096, median=0.5924, std=0.2313
+  percentiles={'p5': 0.1158, 'p10': 0.1614, 'p25': 0.302, 'p50': 0.5924, 'p75': 0.7064, 'p90': 0.748, 'p95': 0.7713}
+
+Alignment-Type Breakdown (Non-Self Pairs):
+  - aligned_5pt_vs_aligned_5pt (n=595): min=0.2577, max=0.9628, mean=0.6429, median=0.6731, std=0.1209
+  - fallback_vs_fallback (n=21): min=0.2084, max=0.6065, mean=0.4101, median=0.3928, std=0.0965
+  - aligned_5pt_vs_fallback (n=245): min=0.008, max=0.437, mean=0.1942, median=0.1821, std=0.0904
+
+Top 5 Most Similar Pairs:
+  - 0.9628 | WhatsApp Image 2026-11-27 at 8.42.31 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.48.17 AM.jpeg (aligned_5pt)
+  - 0.9363 | WhatsApp Image 2026-11-27 at 8.49.52 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.50.12 AM.jpeg (aligned_5pt)
+  - 0.9294 | WhatsApp Image 2026-11-27 at 8.50.12 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.50.38 AM.jpeg (aligned_5pt)
+  - 0.9192 | WhatsApp Image 2026-11-27 at 8.49.10 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.49.27 AM.jpeg (aligned_5pt)
+  - 0.9069 | WhatsApp Image 2026-11-27 at 8.49.52 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.50.38 AM.jpeg (aligned_5pt)
+
+Top 5 Least Similar Pairs:
+  - 0.0080 | WhatsApp Image 2026-11-27 at 8.43.23 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.53.57 AM.jpeg (fallback_bbox_crop)
+  - 0.0198 | WhatsApp Image 2026-11-27 at 8.50.38 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg (fallback_bbox_crop)
+  - 0.0308 | WhatsApp Image 2026-11-27 at 8.42.31 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg (fallback_bbox_crop)
+  - 0.0317 | WhatsApp Image 2026-11-27 at 8.43.23 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.54.01 AM.jpeg (fallback_bbox_crop)
+  - 0.0317 | WhatsApp Image 2026-11-27 at 8.43.12 AM.jpeg (aligned_5pt) <-> WhatsApp Image 2026-11-27 at 8.54.01 AM.jpeg (fallback_bbox_crop)
+
+Dataset Limitations:
+  - Single-identity dataset (target_identity only): this is an intra-identity similarity analysis.
+  - Cannot establish a general decision threshold or measure FAR/FRR without negative/impostor identities.
+  - Lower similarity in fallback_bbox_crop pairs may reflect close-up framing, pose, or lighting rather than alignment method alone.

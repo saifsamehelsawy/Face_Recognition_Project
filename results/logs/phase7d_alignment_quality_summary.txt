@@ -1,0 +1,13 @@
+=== Phase 7D: Alignment Quality Review & Recovery Planning ===
+Generated At: 2026-11-27T11:01:53
+Total Fallback Images Audited: 7
+Recommended Action Counts: {'exclude_from_evaluation_pending_review': 5, 'retry_alignment': 2}
+
+Per-Image Audit:
+  - WhatsApp Image 2026-11-27 at 8.53.57 AM.jpeg (target_001) | orig=478x554 | crop=224x224 | conf=0.8108 | oob=0.5202 | reproj=5.01px | action=exclude_from_evaluation_pending_review
+  - WhatsApp Image 2026-11-27 at 8.53.58 AM.jpeg (target_001) | orig=450x595 | crop=224x224 | conf=0.664 | oob=0.5945 | reproj=5.06px | action=exclude_from_evaluation_pending_review
+  - WhatsApp Image 2026-11-27 at 8.53.59 AM.jpeg (target_001) | orig=349x440 | crop=224x224 | conf=0.8815 | oob=0.4969 | reproj=4.12px | action=retry_alignment
+  - WhatsApp Image 2026-11-27 at 8.54.00 AM.jpeg (target_001) | orig=471x620 | crop=224x224 | conf=0.7897 | oob=0.5836 | reproj=4.37px | action=exclude_from_evaluation_pending_review
+  - WhatsApp Image 2026-11-27 at 8.54.01 AM.jpeg (target_001) | orig=458x554 | crop=224x224 | conf=0.61 | oob=0.593 | reproj=3.56px | action=exclude_from_evaluation_pending_review
+  - WhatsApp Image 2026-11-27 at 8.54.03 AM.jpeg (target_001) | orig=547x688 | crop=224x224 | conf=0.7773 | oob=0.4373 | reproj=3.24px | action=retry_alignment
+  - WhatsApp Image 2026-11-27 at 8.54.04 AM.jpeg (target_001) | orig=434x586 | crop=224x224 | conf=0.828 | oob=0.5142 | reproj=4.2px | action=exclude_from_evaluation_pending_review

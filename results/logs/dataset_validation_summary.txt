@@ -1,0 +1,13 @@
+=== Dataset Validation Summary ===
+Generated At: 2026-11-27T09:26:51
+Dataset Directory: data/raw/target_identity
+Supported Extensions: .jpg, .jpeg, .png, .bmp, .webp
+Total Images Discovered: 44
+Valid Images: 44
+Invalid Images: 0
+Exact Duplicate Groups: 0 (Extra Files: 0)
+Total Dataset Size: 3,456,017 bytes (3.296 MB)
+Image Dimensions (Width x Height):
+  Min: 152 x 151
+  Max: 899 x 1599
+  Avg: 556.5 x 733.57

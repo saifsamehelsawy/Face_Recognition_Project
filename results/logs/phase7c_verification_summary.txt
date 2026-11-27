@@ -1,0 +1,19 @@
+=== Phase 7C: Genuine & Impostor Verification Analysis ===
+Generated At: 2026-11-27T10:54:35
+Threshold Convention: similarity >= threshold => ACCEPT (match); similarity < threshold => REJECT
+Identities & Embeddings: {'person_002': 5, 'person_003': 5, 'target_001': 42} (Total=52)
+Genuine Pairs: {'total': 881, 'by_identity': {'person_002': 10, 'person_003': 10, 'target_001': 861}}
+Impostor Pairs: {'total': 445, 'by_identity_pair': {'person_002 vs person_003': 25, 'person_002 vs target_001': 210, 'person_003 vs target_001': 210}}
+
+Score Distributions:
+  Genuine:  {'count': 881, 'min': 0.008, 'max': 0.9628, 'mean': 0.5141, 'median': 0.5988, 'std': 0.2309, 'percentiles': {'p5': 0.1175, 'p10': 0.1619, 'p25': 0.3084, 'p50': 0.5988, 'p75': 0.7077, 'p90': 0.7496, 'p95': 0.7771}}
+  Impostor: {'count': 445, 'min': -0.0781, 'max': 0.3316, 'mean': 0.1168, 'median': 0.0736, 'std': 0.1131, 'percentiles': {'p5': -0.0269, 'p10': -0.0134, 'p25': 0.0195, 'p50': 0.0736, 'p75': 0.2385, 'p90': 0.2705, 'p95': 0.2884}}
+Overlap: {'genuine_min': 0.008, 'impostor_max': 0.3316, 'overlap_interval': [0.008, 0.3316], 'genuine_pairs_at_or_below_impostor_max': 242, 'impostor_pairs_at_or_above_genuine_min': 364}
+
+Exploratory EER: 0.209989 at threshold=0.247968 (ROC-AUC=0.912028)
+Aligned-5pt-Only Exploratory EER: {'eer': 0.018667, 'eer_threshold': 0.318715} (ROC-AUC=0.998521)
+
+Limitations:
+  - Only 3 identities (1 target + 2 impostors); pairwise scores are non-independent because images/identities are reused across pairs.
+  - An independent calibration/test split without identity or image leakage cannot be constructed with only 2 impostor identities.
+  - Exploratory EER and threshold sweep results must NOT be treated as final calibration or production FAR/FRR guarantees.

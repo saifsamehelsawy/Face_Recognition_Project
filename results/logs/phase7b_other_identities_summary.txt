@@ -1,0 +1,10 @@
+=== Phase 7B: Multi-Identity Processing & Embedding Extraction Summary ===
+Generated At: 2026-11-27T10:48:42
+Identities Processed: ['person_002', 'person_003']
+Total Images Processed: 10
+Total Valid Embeddings: 10 (dim=512)
+Total Failed/Skipped: 0
+
+Per-Identity Breakdown:
+  - person_002: {'total': 5, 'detected': 5, 'aligned_5pt': 5, 'fallback_bbox_crop': 0, 'extracted': 5, 'failed_or_skipped': 0}
+  - person_003: {'total': 5, 'detected': 5, 'aligned_5pt': 5, 'fallback_bbox_crop': 0, 'extracted': 5, 'failed_or_skipped': 0}

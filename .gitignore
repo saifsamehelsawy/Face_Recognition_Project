@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Testing & caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Privacy & Personal Dataset Protection
+# Never commit personal face images or processed face crops
+data/raw/target_identity/*.jpg
+data/raw/target_identity/*.jpeg
+data/raw/target_identity/*.png
+data/raw/target_identity/*.bmp
+data/raw/target_identity/*.webp
+data/raw/target_identity/**/*.jpg
+data/raw/target_identity/**/*.jpeg
+data/raw/target_identity/**/*.png
+data/raw/other_identities/**/*
+!data/raw/**/.gitkeep
+data/processed/**/*
+!data/processed/**/.gitkeep
+
+# Model weights & large binaries
+models/pretrained/*
+models/custom/*
+!models/**/.gitkeep
+
+# Experiment outputs & logs
+results/logs/*.log
+results/figures/*
+results/metrics/*
+!results/**/.gitkeep
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+=== Phase 8A: Dataset Validation After Adding New Images ===
+Generated At: 2026-11-27T13:50:52
+Identity Image Counts: {'target_001': 66, 'person_002': 10, 'person_003': 10}
+Prior Indexed Records: 54
+Newly Added Images: 32 ({'target_001': 22, 'person_002': 5, 'person_003': 5})
+Total Images: 86 (Readable: 86, Unreadable: 0)
+Below Min Dimension (80px): 0
+Exact Duplicate Groups (SHA-256): 0
+Near-Duplicate Pairs (dHash <= 4): 1
+Ready for Processing: True
+New Images CSV: results/metrics/phase8a_new_images.csv
+Near-Duplicate Pairs:
+  - data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.52.11 AM.jpeg <-> data/raw/target_identity/WhatsApp Image 2026-11-27 at 8.52.27 AM.jpeg (dHash=3)

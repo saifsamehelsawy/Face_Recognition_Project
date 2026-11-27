@@ -1,0 +1,19 @@
+=== Phase 8E: Enrollment-Probe 1:1 Verification Simulation ===
+Generated At: 2026-11-27T14:08:51
+Protocol: Per-identity 50/50 deterministic random split (no image overlap between enrollment and probe).
+Template: Mean of enrollment embeddings per identity followed by L2 normalization.
+
+Primary Split (seed=42) — All Valid (n=83):
+  Enroll: {'person_002': 5, 'person_003': 5, 'target_001': 31} | Probe: {'person_002': 5, 'person_003': 5, 'target_001': 32}
+  @ ref_all_valid_eer (0.2620): FAR=0.2619, FRR=0.0714, GAR=0.9286, IRR=0.7381
+  @ ref_strict_5pt_eer (0.3240): FAR=0.0238, FRR=0.0952, GAR=0.9048, IRR=0.9762
+  Repeated Splits (10 seeds):
+    @ ref_all_valid_eer: FAR=0.2762±0.027 [0.25,0.3333], FRR=0.0429±0.0333 [0.0,0.0952]
+    @ ref_strict_5pt_eer: FAR=0.056±0.0282 [0.0238,0.119], FRR=0.0643±0.0283 [0.0238,0.119]
+Primary Split (seed=42) — Strict aligned_5pt (n=76):
+  Enroll: {'person_002': 5, 'person_003': 5, 'target_001': 28} | Probe: {'person_002': 5, 'person_003': 5, 'target_001': 28}
+  @ ref_all_valid_eer (0.2620): FAR=0.2368, FRR=0.0000, GAR=1.0000, IRR=0.7632
+  @ ref_strict_5pt_eer (0.3240): FAR=0.0263, FRR=0.0000, GAR=1.0000, IRR=0.9737
+  Repeated Splits (10 seeds):
+    @ ref_all_valid_eer: FAR=0.2921±0.0403 [0.2368,0.3816], FRR=0.0±0.0 [0.0,0.0]
+    @ ref_strict_5pt_eer: FAR=0.0526±0.0282 [0.0263,0.1184], FRR=0.0±0.0 [0.0,0.0]

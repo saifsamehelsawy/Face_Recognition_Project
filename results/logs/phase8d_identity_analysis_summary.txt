@@ -1,0 +1,19 @@
+=== Phase 8D: Identity-Level Evaluation & Dataset Audit ===
+Generated At: 2026-11-27T14:02:53
+
+Identity-Level Metrics:
+  - [genuine] person_002 (n=45): mean=0.7394, median=0.7313, std=0.0614, range=[0.6106, 0.8469]
+  - [genuine] person_003 (n=45): mean=0.6886, median=0.6891, std=0.0612, range=[0.564, 0.8057]
+  - [genuine] target_001 (n=1953): mean=0.5717, median=0.6573, std=0.2149, range=[0.008, 0.9628]
+  - [impostor] person_002 vs person_003 (n=100): mean=0.0232, median=0.0287, std=0.043, range=[-0.0856, 0.1271]
+  - [impostor] person_002 vs target_001 (n=630): mean=0.2275, median=0.2401, std=0.0648, range=[-0.0022, 0.3518]
+  - [impostor] person_003 vs target_001 (n=630): mean=0.0094, median=0.0098, std=0.0448, range=[-0.1001, 0.131]
+
+Near-Duplicate Audit (8.52.11 vs 8.52.27):
+  Both valid in v2: False | 8.52.11 AM.jpeg has processing_status='skipped' (no_face in Phase 3), so only 8.52.27 AM.jpeg has a valid embedding in v2. Therefore the near-duplicate pair is NOT present in pairwise genuine calculations and has zero inflationary effect.
+
+Threshold & Alignment Sensitivity:
+  - All Valid (n=83) @ ref_all_valid_eer (0.2620): FAR=0.1456, FRR=0.1459, GAR=0.8541, IRR=0.8544
+  - All Valid (n=83) @ ref_strict_5pt_eer (0.3240): FAR=0.0103, FRR=0.1777, GAR=0.8223, IRR=0.9897
+  - Strict aligned_5pt (n=76) @ ref_all_valid_eer (0.2620): FAR=0.1623, FRR=0.0012, GAR=0.9988, IRR=0.8377
+  - Strict aligned_5pt (n=76) @ ref_strict_5pt_eer (0.3240): FAR=0.0115, FRR=0.0123, GAR=0.9877, IRR=0.9885

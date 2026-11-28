@@ -1,28 +1,11 @@
-# Age-Robust Face Recognition System - Dependencies
-# Phase 2 (Dataset Validation & EDA) dependencies are active below.
+# Runtime-only dependencies for Vercel FastAPI deployment (kept lean for serverless bundle limits).
+# For offline research, EDA, and test tools, see requirements-research.txt.
 
-# --- Core Configuration & Testing ---
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
 PyYAML>=6.0
-pytest>=8.0
-
-# --- Phase 2: Data Validation, Metadata & EDA ---
 Pillow>=10.0
 numpy>=1.26,<3.0
-pandas>=2.1
-matplotlib>=3.8
-
-# --- Phase 3: Face Detection & Alignment ---
-opencv-python>=4.10
-
-# --- Phase 4: Pretrained ArcFace Feature Extraction ---
-onnxruntime>=1.24
-insightface>=0.7.3
-onnx>=1.13
-
-# --- Planned Future Dependencies (Phases 5-8, not yet installed) ---
-# scikit-learn>=1.4
-
-# --- Planned Notebooks & UI (Phases 2+, 8, not yet installed) ---
-# jupyter>=1.0
-# ipykernel>=6.29
-# streamlit>=1.32
+opencv-python-headless>=4.10
+onnxruntime>=1.20

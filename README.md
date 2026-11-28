@@ -58,7 +58,64 @@ python -m venv .venv
 ```
 *(Use `python -m pip` inside `.venv` rather than global `pip.exe`.)*
 
+### Run Web Application (FastAPI + React Frontend)
+**Option 1 — Single-server production mode (serves built UI + API on port 8000):**
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run build
+cd ..
+.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
+```
+Open `http://127.0.0.1:8000` in your browser.
+
+**Option 2 — Development mode (Backend on 8000 + Vite HMR on 5173):**
+```powershell
+# Terminal 1 (Backend):
+.venv\Scripts\python.exe -m uvicorn app.api:app --reload --port 8000
+
+# Terminal 2 (Frontend):
+cd frontend
+npm.cmd run dev
+```
+
 ### Run End-to-End 1:1 Verification CLI
+
+---
+
+## 6. Deploying to Vercel (Single-Project Architecture)
+
+This repository is configured for **single-project deployment on Vercel** (`vercel.json` + `api/index.py` + `frontend/dist`), hosting both the React frontend and the FastAPI `/api/*` backend under one HTTPS domain (required for mobile/laptop `getUserMedia()` camera access with zero CORS friction).
+
+### A. GitHub Preparation
+Ensure `.gitignore` remains intact so personal raw images (`data/raw/`), processed embeddings (`data/processed/`), and large model binaries (`models/pretrained/*.onnx`) are **never** pushed to GitHub.
+
+### B. Vercel Project Settings
+- **Framework Preset:** Other (configured via `vercel.json`)
+- **Root Directory:** `.` (repository root)
+- **Build Command:** `cd frontend && npm install && npm run build` (auto-read from `vercel.json`)
+- **Output Directory:** `frontend/dist` (auto-read from `vercel.json`)
+- **Python Version:** `3.12` (configured via `.python-version`)
+- **Runtime Dependencies:** `requirements.txt` (lean inference-only packages; offline research packages are in `requirements-research.txt`)
+
+### C. Required Vercel Environment Variables
+1. **`VERCEL_SUPPORT_LARGE_FUNCTIONS=1`** (Recommended: enables Vercel's Large Functions tier if `onnxruntime` + `opencv-python-headless` + `numpy` exceed the 250 MB standard uncompressed bundle limit; requires Fluid Compute / 4 GB memory tier in Vercel Function settings).
+2. **`YUNET_MODEL_URL`**: HTTPS URL to `face_detection_yunet_2023mar.onnx` (verified SHA-256: `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4`, OpenCV Zoo Apache-2.0).
+3. **`ARCFACE_MODEL_URL`**: Private/authenticated HTTPS URL to `w600k_r50.onnx` (166.31 MB, SHA-256: `4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43`, InsightFace `buffalo_l` non-commercial academic/research license) or `buffalo_l.zip` (automatically extracted to `/tmp/models/`).
+   - Optional: **`MODEL_DOWNLOAD_AUTH_HEADER`** (e.g., `Bearer <token>` if downloading from private object storage).
+4. **`ENROLLED_TEMPLATES_JSON`**: Secret JSON string mapping `"target_001"` to its 512-D L2-normalized mean template vector (keeps raw images and full embedding archives private). Generate locally without exposing raw images:
+   ```powershell
+   .venv\Scripts\python.exe -c "import json; from app.app import build_enrolled_templates; t = build_enrolled_templates(); print(json.dumps({'target_001': t['target_001'].tolist()}))"
+   ```
+5. **Optional (Separate Projects Only):** Set `VITE_API_BASE_URL=https://your-backend.vercel.app` on the frontend and `ALLOWED_ORIGINS=https://your-frontend.vercel.app` on the backend.
+
+### D. Post-Deployment Verification
+1. Check backend health: `curl https://<your-app>.vercel.app/api/health`
+2. Open `https://<your-app>.vercel.app` on laptop or phone, click **Start Face Scan**, grant camera permission, and test **Capture & Analyze**.
+
+### E. Vercel Platform Limits & Notes
+- **Request Body Limit:** Standard Vercel Functions cap inbound payloads at **4.5 MB**; both `app/api.py` (`4 MB`) and `CameraScanner.jsx` (client-side JPEG resize/compression to `<= 3 MB`) stay within this limit.
+- **Cold-Start Latency:** Downloading `w600k_r50.onnx` (166 MB) into `/tmp/models` on a fresh cold start can approach or exceed default 10s timeouts; `vercel.json` sets `maxDuration: 30` (requires a plan/settings supporting 30s+ if cold-downloading large weights).
 ```powershell
 .venv\Scripts\python.exe -m app.app --image "path\to\probe.jpg" --claimed-id target_001
 ```

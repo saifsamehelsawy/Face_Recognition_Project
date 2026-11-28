@@ -7,12 +7,17 @@ import json
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
+from importlib.metadata import PackageNotFoundError, version as pkg_version
 from pathlib import Path
 from typing import Any
 
-import insightface
 import matplotlib
 import numpy as np
+
+try:
+    _INSIGHTFACE_VERSION = f"insightface-{pkg_version('insightface')}"
+except PackageNotFoundError:
+    _INSIGHTFACE_VERSION = "insightface-unknown"
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -67,7 +72,7 @@ class ExtractionSummary:
     skipped_count: int = 0
     embedding_dim: int = 512
     model_name: str = "arcface_w600k_r50"
-    model_version: str = f"insightface-{insightface.__version__}"
+    model_version: str = _INSIGHTFACE_VERSION
     runtime_provider: str = "CPUExecutionProvider"
     duration_seconds: float = 0.0
     alignment_breakdown: dict[str, int] = field(default_factory=dict)
@@ -106,7 +111,7 @@ def run_feature_extraction(
         total_records=len(rows),
         embedding_dim=ext.embedding_dim,
         model_name=model_name,
-        model_version=f"insightface-{insightface.__version__}",
+        model_version=_INSIGHTFACE_VERSION,
         runtime_provider=ext.provider,
         alignment_breakdown={"aligned_5pt": 0, "fallback_bbox_crop": 0, "skipped_invalid": 0},
     )

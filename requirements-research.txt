@@ -1,0 +1,9 @@
+# Offline research, EDA, visualization, and testing dependencies (Phases 1-8F).
+-r requirements.txt
+
+pandas>=2.1
+matplotlib>=3.8
+insightface>=0.7.3
+onnx>=1.13
+pytest>=8.0
+httpx>=0.27

@@ -41,6 +41,23 @@ export default function ResultScreen({ result, errorMessage, onScanAgain, onHome
   const cfg = STATE_CONFIG[stateKey] || STATE_CONFIG.error;
   const Icon = cfg.icon;
 
+  const isVerifiedTarget = stateKey === "verified" && (result?.claimed_identity === "target_001" || result?.display_name === "Saif Sameh");
+  const headingText = isVerifiedTarget
+    ? "Saif Sameh Fathy"
+    : stateKey === "rejected"
+      ? "Unrecognized Person"
+      : result?.display_name || cfg.title;
+
+  const detailText = errorMessage
+    ? errorMessage
+    : stateKey === "verified"
+      ? `Identity confirmed — Biometric facial features match the enrolled profile for ${isVerifiedTarget ? "Saif Sameh Fathy" : result?.claimed_identity || "the claimed identity"}.`
+      : stateKey === "rejected"
+        ? "Unknown individual — This person does not match the enrolled identity (Saif Sameh Fathy) and is not recognized by the system."
+        : stateKey === "no_face"
+          ? "No clear face was detected in the frame. Please face the camera directly under even lighting and try again."
+          : result?.message || "Verification completed.";
+
   const hasScore = typeof result?.similarity_score === "number";
   const hasThreshold = typeof result?.threshold === "number";
   const scorePct = hasScore ? Math.max(0, Math.min(100, Math.round(result.similarity_score * 100))) : 0;
@@ -63,11 +80,11 @@ export default function ResultScreen({ result, errorMessage, onScanAgain, onHome
           </span>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-1">
-          {result?.display_name || cfg.title}
+        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-1.5">
+          {headingText}
         </h2>
-        <p className="text-sm text-slate-400 mb-6">
-          {errorMessage || result?.message || "Verification completed."}
+        <p className="text-sm text-slate-300 leading-relaxed mb-6">
+          {detailText}
         </p>
 
         {hasScore && (
